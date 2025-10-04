@@ -1,0 +1,72 @@
+{
+  "name": "readme-previewer-config",
+  "version": "1.0.0",
+  "server": {
+    "port": 3000,
+    "host": "localhost",
+    "cors": {
+      "origin": ["http://localhost:3000", "http://127.0.0.1:3000"],
+      "credentials": true
+    }
+  },
+  "markdown": {
+    "highlight": {
+      "theme": "github",
+      "languages": ["javascript", "typescript", "python", "java", "cpp", "c", "html", "css", "json", "markdown", "bash", "sql", "php", "ruby", "go", "rust", "swift", "kotlin"]
+    },
+    "processors": {
+      "frontmatter": true,
+      "variables": true,
+      "infoBoxes": true,
+      "tabs": true,
+      "tableOfContents": true
+    },
+    "maxFileSize": "10MB"
+  },
+  "fileWatcher": {
+    "patterns": ["**/*.md", "**/*.markdown"],
+    "ignored": ["node_modules/**", ".*/**", "dist/**", "build/**"],
+    "usePolling": false,
+    "interval": 1000
+  },
+  "websocket": {
+    "path": "/socket.io",
+    "transports": ["websocket", "polling"],
+    "cors": {
+      "origin": "*",
+      "methods": ["GET", "POST"]
+    }
+  },
+  "ui": {
+    "theme": {
+      "primaryColor": "#018ef5",
+      "backgroundColor": "#ffffff",
+      "textColor": "#24292e",
+      "codeBackground": "#f6f8fa",
+      "borderColor": "#e1e4e8"
+    },
+    "layout": {
+      "sidebarWidth": "300px",
+      "contentPadding": "20px",
+      "maxContentWidth": "1200px"
+    }
+  },
+  "features": {
+    "liveReload": true,
+    "autoSave": false,
+    "syntaxHighlighting": true,
+    "tableOfContents": true,
+    "searchInFiles": false,
+    "darkMode": false
+  },
+  "security": {
+    "maxRequestSize": "50mb",
+    "rateLimiting": {
+      "enabled": false,
+      "windowMs": 900000,
+      "max": 100
+    },
+    "allowedFileTypes": [".md", ".markdown"],
+    "sanitizeHtml": true
+  }
+}
